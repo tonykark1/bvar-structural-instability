@@ -1,0 +1,16 @@
+{
+  "run_id": "pilot_db4effc74690",
+  "expected": 5,
+  "completed": 4,
+  "failures": [
+    {
+      "vintage": "2024-12",
+      "ok": false,
+      "error": "Couldn't sample PHI in rep 1273."
+    }
+  ],
+  "started": "2026-11-13 01:14:32.845519",
+  "finished": "2026-11-13 01:16:57.669136",
+  "elapsed_seconds": 144.8239,
+  "code_hash": "f7ab0b456a3e21f73d691367b2aee3693744dce1231215dddf749196f30d76bd"
+}

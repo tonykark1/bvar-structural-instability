@@ -1,0 +1,3 @@
+"file","url","bytes","sha256","fetched_utc"
+"data/raw/fred-md-2015-2025.zip","https://www.stlouisfed.org/-/media/project/frbstl/stlouisfed/research/fred-md/historical-vintages-of-fred-md-2015-01-to-2025-12.zip",36321884,"7cf486e5f7fe6142fa47f78dedbb290111cfdd0ff6ac2273400110103271e41e","2026-11-12 22:55:58 UTC"
+"data/raw/2026-10.csv","https://www.stlouisfed.org/-/media/project/frbstl/stlouisfed/research/fred-md/monthly/2026-10-md.csv",670470,"56df9d964f9c846c076a924bad81c3a8ba85f865805c8a564b10c2ffeaaeebfe","2026-11-12 22:55:59 UTC"

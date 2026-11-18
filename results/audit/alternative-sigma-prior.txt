@@ -1,0 +1,151 @@
+$general_settings
+$general_settings$M
+[1] 5
+
+$general_settings$factor_starttau2
+     [,1]
+[1,]   NA
+
+$general_settings$cholesky_U_tol
+[1] 1e-18
+
+
+$prior_sigma_cpp
+$type
+[1] "cholesky"
+
+$cholesky_U_prior
+[1] "normal"
+
+$cholesky_V_i
+ [1] 1 1 1 1 1 1 1 1 1 1
+
+$cholesky_a
+[1] 0
+
+$cholesky_b
+[1] 0
+
+$cholesky_c
+[1] 0
+
+$cholesky_GL_tol
+[1] 0
+
+$cholesky_a_vec
+[1] 0
+
+$cholesky_a_weight
+[1] 0
+
+$cholesky_norm_consts
+[1] 0
+
+$cholesky_c_vec
+[1] 0
+
+$cholesky_c_rel_a
+[1] FALSE
+
+$cholesky_DL_hyper
+[1] FALSE
+
+$cholesky_DL_plus
+[1] FALSE
+
+$cholesky_GT_hyper
+[1] FALSE
+
+$cholesky_GT_vs
+[1] 0
+
+$cholesky_GT_priorkernel
+[1] ""
+
+$cholesky_SSVS_tau0
+[1] 0
+
+$cholesky_SSVS_tau1
+[1] 0
+
+$cholesky_SSVS_s_a
+[1] 0
+
+$cholesky_SSVS_s_b
+[1] 0
+
+$cholesky_SSVS_hyper
+[1] FALSE
+
+$cholesky_SSVS_p
+[1] 0
+
+$cholesky_lambda_3
+[1] 0
+
+$cholesky_priorhomoscedastic
+     [,1]
+[1,]   NA
+
+$cholesky_sv_offset
+[1] 0 0 0 0 0
+
+$factor_factors
+[1] 0
+
+$factor_shrinkagepriors
+$factor_shrinkagepriors$a
+[1] 0
+
+$factor_shrinkagepriors$c
+[1] 0
+
+$factor_shrinkagepriors$d
+[1] 0
+
+
+$factor_ngprior
+[1] FALSE
+
+$factor_columnwise
+[1] FALSE
+
+$factor_facloadtol
+[1] 0
+
+$factor_restrinv
+     [,1]
+[1,]    0
+
+$factor_priorhomoskedastic
+     [,1]
+[1,]    0
+
+$factor_interweaving
+[1] 0
+
+$sv_heteroscedastic
+[1] TRUE TRUE TRUE TRUE TRUE
+
+$sv_priormu
+[1]   0 100
+
+$sv_priorphi
+[1] 20.0  1.5
+
+$sv_priorsigma2
+     [,1] [,2]
+[1,]  0.5  0.5
+[2,]  0.5  0.5
+[3,]  0.5  0.5
+[4,]  0.5  0.5
+[5,]  0.5  0.5
+
+$sv_priorh0
+[1] -1 -1 -1 -1 -1
+
+attr(,"class")
+[1] "bayesianVARs_prior_sigma_cpp"
+
+attr(,"class")
+[1] "bayesianVARs_prior_sigma"

@@ -1,0 +1,5 @@
+# Forecast source is hashed byte-for-byte when assigning checkpoint IDs.
+*.R -text
+*.rds binary
+*.png binary
+*.pdf binary

@@ -1,0 +1,21 @@
+{
+  "run_id": "pilot_c81f98df31a2",
+  "expected": 5,
+  "completed": 3,
+  "failures": [
+    {
+      "vintage": "2021-01",
+      "ok": false,
+      "error": "Couldn't sample PHI in rep 2771."
+    },
+    {
+      "vintage": "2024-12",
+      "ok": false,
+      "error": "Couldn't sample PHI in rep 780."
+    }
+  ],
+  "started": "2026-11-13 01:11:18.717761",
+  "finished": "2026-11-13 01:11:44.229066",
+  "elapsed_seconds": 25.5116,
+  "code_hash": "128a9419ade8f49d8b6bb520000b95dfe4cd34ea55dae5611e9bb5910ad5622c"
+}

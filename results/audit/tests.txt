@@ -1,0 +1,96 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+v | F W  S  OK | Context
+
+/ |          0 | breaks
+- |          1 | breaks
+v |          4 | breaks
+
+/ |          0 | inference
+v |          8 | inference
+
+/ |          0 | integrity
+\ |         14 | integrity
+\ |   1     17 | integrity
+/ |   3     17 | integrity
+| |   4     19 | integrity
+v |   4     23 | integrity [1.7s]
+--------------------------------------------------------------------------------
+Warning ('test-integrity.R:39:3'): future vintage revisions do not alter past forecasts
+The ESS has been capped to avoid unstable estimates.
+Backtrace:
+     x
+  1. \-global fit_bsvar(yy, conf, 1729) at test-integrity.R:39:3
+  2.   +-base::as.data.frame(...)
+  3.   +-posterior::summarise_draws(...)
+  4.   \-posterior:::summarise_draws.draws(...)
+  5.     \-posterior:::summarise_draws_helper(.x, funs, .args)
+  6.       \-posterior:::create_summary_list(...)
+  7.         +-base::do.call(funs[[m]], args)
+  8.         +-posterior (local) `<fn>`(`<drws_rry[,2]>`)
+  9.         \-posterior:::ess_bulk.default(`<drws_rry[,2]>`)
+ 10.           \-posterior:::.ess(z_scale(.split_chains(x)))
+ 11.             \-posterior:::warning_no_call("The ESS has been capped to avoid unstable estimates.")
+
+Warning ('test-integrity.R:39:3'): future vintage revisions do not alter past forecasts
+The ESS has been capped to avoid unstable estimates.
+Backtrace:
+     x
+  1. \-global fit_bsvar(yy, conf, 1729) at test-integrity.R:39:3
+  2.   +-base::as.data.frame(...)
+  3.   +-posterior::summarise_draws(...)
+  4.   \-posterior:::summarise_draws.draws(...)
+  5.     \-posterior:::summarise_draws_helper(.x, funs, .args)
+  6.       \-posterior:::create_summary_list(...)
+  7.         +-base::do.call(funs[[m]], args)
+  8.         +-posterior (local) `<fn>`(`<drws_rry[,2]>`)
+  9.         \-posterior:::mcse_mean.default(`<drws_rry[,2]>`)
+ 10.           +-posterior::ess_mean(x)
+ 11.           \-posterior:::ess_mean.default(x)
+ 12.             \-posterior:::.ess(.split_chains(x))
+ 13.               \-posterior:::warning_no_call("The ESS has been capped to avoid unstable estimates.")
+
+Warning ('test-integrity.R:40:3'): future vintage revisions do not alter past forecasts
+The ESS has been capped to avoid unstable estimates.
+Backtrace:
+     x
+  1. \-global fit_bsvar(scale(as.matrix(b[, conf$variables])), conf, 1729) at test-integrity.R:40:3
+  2.   +-base::as.data.frame(...)
+  3.   +-posterior::summarise_draws(...)
+  4.   \-posterior:::summarise_draws.draws(...)
+  5.     \-posterior:::summarise_draws_helper(.x, funs, .args)
+  6.       \-posterior:::create_summary_list(...)
+  7.         +-base::do.call(funs[[m]], args)
+  8.         +-posterior (local) `<fn>`(`<drws_rry[,2]>`)
+  9.         \-posterior:::ess_bulk.default(`<drws_rry[,2]>`)
+ 10.           \-posterior:::.ess(z_scale(.split_chains(x)))
+ 11.             \-posterior:::warning_no_call("The ESS has been capped to avoid unstable estimates.")
+
+Warning ('test-integrity.R:40:3'): future vintage revisions do not alter past forecasts
+The ESS has been capped to avoid unstable estimates.
+Backtrace:
+     x
+  1. \-global fit_bsvar(scale(as.matrix(b[, conf$variables])), conf, 1729) at test-integrity.R:40:3
+  2.   +-base::as.data.frame(...)
+  3.   +-posterior::summarise_draws(...)
+  4.   \-posterior:::summarise_draws.draws(...)
+  5.     \-posterior:::summarise_draws_helper(.x, funs, .args)
+  6.       \-posterior:::create_summary_list(...)
+  7.         +-base::do.call(funs[[m]], args)
+  8.         +-posterior (local) `<fn>`(`<drws_rry[,2]>`)
+  9.         \-posterior:::mcse_mean.default(`<drws_rry[,2]>`)
+ 10.           +-posterior::ess_mean(x)
+ 11.           \-posterior:::ess_mean.default(x)
+ 12.             \-posterior:::.ess(.split_chains(x))
+ 13.               \-posterior:::warning_no_call("The ESS has been capped to avoid unstable estimates.")
+--------------------------------------------------------------------------------
+
+== Results =====================================================================
+Duration: 2.2 s
+
+[ FAIL 0 | WARN 4 | SKIP 0 | PASS 35 ]
+Warning message:
+package 'testthat' was built under R version 4.6.2

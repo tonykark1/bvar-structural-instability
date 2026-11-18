@@ -1,0 +1,15 @@
+dir.create("work/R-library", recursive = TRUE, showWarnings = FALSE)
+.libPaths(c(normalizePath("work/R-library"), .libPaths()))
+options(repos = c(CRAN = "https://cloud.r-project.org"), timeout = 600)
+Sys.setenv(OMP_NUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1", MKL_NUM_THREADS = "1")
+for (d in c("data/raw", "data/processed", "results/audit", "results/checkpoints", "results/tables", "results/figures", "results/posteriors", "reports")) dir.create(d, recursive = TRUE, showWarnings = FALSE)
+atomic_rds <- function(x, path) {
+  tmp <- paste0(path, ".", Sys.getpid(), ".tmp")
+  saveRDS(x, tmp, compress = "gzip")
+  if (file.exists(path)) stop("Refusing to overwrite immutable checkpoint: ", path)
+  stopifnot(file.rename(tmp, path))
+}
+month_add <- function(x, h) as.Date(vapply(as.Date(x), function(d) format(seq(as.Date(d, origin = "1970-01-01"), by = "month", length.out = h + 1L)[h + 1L], "%Y-%m-%d"), ""))
+hash_object <- function(x) digest::digest(x, algo = "sha256")
+sha_file <- function(path) digest::digest(readBin(path, "raw", n = file.info(path)$size), algo = "sha256", serialize = FALSE)
+csv_write <- function(x, path) write.csv(x, path, row.names = FALSE, na = "")

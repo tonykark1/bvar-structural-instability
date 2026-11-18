@@ -1,0 +1,16 @@
+{
+  "run_id": "pilot_71ff32e56d3d",
+  "expected": 5,
+  "completed": 4,
+  "failures": [
+    {
+      "vintage": "2024-12",
+      "ok": false,
+      "error": "2024-12 M3: Exhausted independent numerical retries: 20503525 Couldn't sample PHI in rep 1273. | 21503525 Couldn't sample PHI in rep 1433. | 22503525 Couldn't sample PHI in rep 1368. | 23503525 Couldn't sample PHI in rep 2209. | 24503525 Couldn't sample PHI in rep 1334. | 25503525 Couldn't sample PHI in rep 759."
+    }
+  ],
+  "started": "2026-11-18 14:36:33.915778",
+  "finished": "2026-11-18 14:39:02.972405",
+  "elapsed_seconds": 149.0569,
+  "code_hash": "ff11eb1fe85b907b80a9bec7d546e75de8fc70392ecfa08405724676f83f63fd"
+}

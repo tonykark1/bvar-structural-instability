@@ -1,0 +1,34 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+RUN pilot_71ff32e56d3d ORIGINS 5 WORKERS 3
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+[[1]]
+Error in run_evaluation(config) : Some origins failed; see execution.json
+[[1]]$vintage
+[1] "2024-12"
+
+[[1]]$ok
+[1] FALSE
+
+[[1]]$error
+[1] "2024-12 M3: Exhausted independent numerical retries: 20503525 Couldn't sample PHI in rep 1273. | 21503525 Couldn't sample PHI in rep 1433. | 22503525 Couldn't sample PHI in rep 1368. | 23503525 Couldn't sample PHI in rep 2209. | 24503525 Couldn't sample PHI in rep 1334. | 25503525 Couldn't sample PHI in rep 759."
+
+
+Execution halted

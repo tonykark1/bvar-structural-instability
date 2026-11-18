@@ -1,0 +1,15 @@
+# Verified references
+
+1. McCracken, M. W., and Ng, S. (2016). FRED-MD: A Monthly Database for Macroeconomic Research. *Journal of Business & Economic Statistics*, 34(4), 574-589. [St. Louis Fed working-paper version](https://doi.org/10.20955/wp.2015.012). [Data and historical vintages](https://www.stlouisfed.org/research/economists/mccracken/fred-databases).
+2. Stock, J. H., and Watson, M. W. (1996). Evidence on Structural Instability in Macroeconomic Time Series Relations. *Journal of Business & Economic Statistics*, 14, 11-30. [Author-hosted paper](https://www.princeton.edu/~mwatson/papers/Stock_Watson_JBES_1996.pdf).
+3. Kuschnig, N., and Vashold, L. (2021). BVAR: Bayesian Vector Autoregressions with Hierarchical Prior Selection in R. *Journal of Statistical Software*, 100(14), 1-27. <https://doi.org/10.18637/jss.v100.i14>.
+4. Lütkepohl, H., Shang, F., Uzeda, L., and Woźniak, T. (2025). Partial identification of structural vector autoregressions with non-centred stochastic volatility. *Journal of Econometrics*, article 106107. <https://doi.org/10.1016/j.jeconom.2025.106107>. Publication metadata follows the current bsvars documentation.
+5. Kastner, G., and Frühwirth-Schnatter, S. (2014). Ancillarity-Sufficiency Interweaving Strategy (ASIS) for Boosting MCMC Estimation of Stochastic Volatility Models. *Computational Statistics & Data Analysis*, 76, 408-423. <https://doi.org/10.1016/j.csda.2013.01.002>.
+6. Zeileis, A., Leisch, F., Hornik, K., and Kleiber, C. (2002). strucchange: An R Package for Testing for Structural Change in Linear Regression Models. *Journal of Statistical Software*, 7(2), 1-38. <https://doi.org/10.18637/jss.v007.i02>.
+7. Gneiting, T., and Raftery, A. E. (2007). Strictly Proper Scoring Rules, Prediction, and Estimation. *Journal of the American Statistical Association*, 102(477), 359-378. <https://doi.org/10.1198/016214506000001437>.
+8. Diebold, F. X., and Mariano, R. S. (1995). Comparing Predictive Accuracy. *Journal of Business & Economic Statistics*, 13(3), 253-263. <https://doi.org/10.1080/07350015.1995.10524599>.
+9. Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., and Bürkner, P.-C. (2021). Rank-normalization, folding, and localization: An improved R-hat for assessing convergence of MCMC. *Bayesian Analysis*, 16(2), 667-718. [Author manuscript](https://arxiv.org/abs/1903.08008).
+10. Woźniak, T. (2025). Fast and Efficient Bayesian Analysis of Structural Vector Autoregressions Using the R Package bsvars. [Author manuscript](https://arxiv.org/abs/2410.15090). Software release used: bsvars 4.0.
+11. Gruber, L., and Kastner, G. (2025). [International Journal of Forecasting article on shrinkage priors for Bayesian VARs](https://doi.org/10.1016/j.ijforecast.2025.02.001). [Accompanying R package reference manual](https://cran.r-project.org/web/packages/bayesianVARs/refman/bayesianVARs.html). The main analysis uses bayesianVARs 0.1.8.
+
+Links and package signatures were checked before estimation. These are methodological references; none is cited as evidence for this project's empirical results.

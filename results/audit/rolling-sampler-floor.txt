@@ -1,0 +1,13 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed
+2: Setting LC_CTYPE=C.UTF-8 failed
+3: Setting LC_MONETARY=C.UTF-8 failed
+4: Setting LC_TIME=C.UTF-8 failed
+1e-12 20504534 OK terminal log variance range -5.385435 12.85999
+1e-12 21504534 OK terminal log variance range -5.649844 12.27531
+1e-08 20504534 OK terminal log variance range -5.631846 10.67482
+1e-08 21504534 OK terminal log variance range -5.333251 10.78721
+1e-06 20504534 OK terminal log variance range -5.506624 10.59356
+1e-06 21504534 OK terminal log variance range -5.528927 7.324234
+1e-04 20504534 OK terminal log variance range -5.852073 6.158436
+1e-04 21504534 OK terminal log variance range -5.607403 5.2131

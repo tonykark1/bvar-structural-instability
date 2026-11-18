@@ -1,0 +1,14 @@
+work/
+*.log
+.Rhistory
+.RData
+.Rproj.user/
+results/checkpoints/
+results/posteriors/
+results/audit/environment.rds
+results/audit/forecast-source.txt
+results/audit/alternative-vcov-source.txt
+data/raw/*.zip
+data/raw/vintages/
+data/raw/2026-10.csv
+*.tmp

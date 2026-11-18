@@ -1,0 +1,10 @@
+{
+  "run_id": "full_13f8af14f25e",
+  "expected": 120,
+  "completed": 120,
+  "failures": [],
+  "started": "2026-11-18 14:41:56.653786",
+  "finished": "2026-11-18 15:01:36.772257",
+  "elapsed_seconds": 1180.1188,
+  "code_hash": "dce981cb583e7c20862fa2e471d52f9603c2594d87fd038b36f51afed9f51195"
+}

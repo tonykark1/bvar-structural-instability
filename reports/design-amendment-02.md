@@ -1,0 +1,9 @@
+# Numerical-prior and simulation-precision amendment
+
+Before forecast-score comparisons were examined, the first bayesianVARs pilot failed at two origins with `Couldn't sample PHI` errors. The default Gamma(.01,.01) HMP hyperpriors permit extremely concentrated conditional coefficient priors near zero and the corresponding numerical system was not reliable in this run. Completed files and failed-origin records are retained as a failed pilot, not mixed into the main analysis.
+
+Use proper, regular Gamma(2,2) and Gamma(2,20) priors for own-lag and cross-lag HMP scales respectively. These parameters are passed through the package's documented HMP interface. This keeps cross-lag effects more strongly regularized and moves the hyperprior density away from a singularity at zero. Prior sensitivity doubles/halves rates. The change was motivated by numerical failure, not model rankings.
+
+The surviving pilot chains also failed the declared diagnostic thresholds: maximum R-hat reached 1.101 and minimum bulk ESS about 20. Therefore the main simulation budget is increased to **four independent chains, 4,000 warmup and 8,000 retained draws per chain**. Predictive scores and stored forecast distributions use 8,000 evenly spaced draws combined across those chains; posterior diagnostics use all 32,000 retained parameter draws. The predictive draw limit controls artifact size, not the posterior convergence check. Every origin stores posterior means, SDs, Monte Carlo SEs, R-hat and ESS; raw parameter chains are additionally retained for five representative origins and sensitivity fits.
+
+Failure of the expanded pilot or any full-run diagnostics remains a reason to qualify conclusions. Prior, lag and initial-value sensitivity and independent-seed forecast comparisons are still required. No origins or models are dropped to improve apparent convergence.

@@ -1,0 +1,16 @@
+dir.create("work/R-library", recursive = TRUE, showWarnings = FALSE)
+.libPaths(c(normalizePath("work/R-library"), .libPaths()))
+options(repos = c(CRAN = "https://cloud.r-project.org"), timeout = 600)
+packages <- c("bsvars", "bayesianVARs", "BVAR", "strucchange", "sandwich", "posterior", "ggplot2",
+              "jsonlite", "digest", "testthat", "knitr", "markdown", "coda")
+kind <- if (.Platform$OS.type == "windows") "binary" else "source"
+available <- available.packages(type = kind)
+dependencies <- unique(c(packages, unlist(tools::package_dependencies(packages, db = available, recursive = TRUE))))
+local <- rownames(installed.packages(lib.loc = .libPaths()[1]))
+base <- rownames(installed.packages(priority = c("base", "recommended")))
+missing <- setdiff(dependencies, c(local, base))
+if (length(missing)) install.packages(missing, lib = .libPaths()[1], type = kind)
+stopifnot(all(vapply(packages, requireNamespace, logical(1), quietly = TRUE)))
+dir.create("results/audit", recursive = TRUE, showWarnings = FALSE)
+write.csv(installed.packages()[, c("Package", "Version", "Built")], "results/audit/package-versions.csv", row.names = FALSE)
+writeLines(capture.output(sessionInfo()), "results/audit/setup-session.txt")

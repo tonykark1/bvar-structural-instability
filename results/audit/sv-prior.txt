@@ -1,0 +1,20 @@
+<PriorBSVARSV>
+  Inherits from: <PriorBSVAR>
+  Public:
+    A: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  ...
+    A_V_inv: 1 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0  ...
+    B_V_inv: 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1
+    B_nu: 5
+    clone: function (deep = FALSE)
+    get_prior: function ()
+    hyper_a_A: 10
+    hyper_a_B: 10
+    hyper_nu_A: 10
+    hyper_nu_AA: 10
+    hyper_nu_B: 10
+    hyper_nu_BB: 1
+    hyper_s_AA: 10
+    hyper_s_BB: 100
+    initialize: function (N, p, d = 0, stationary = rep(FALSE, N))
+    sv_a_: 1
+    sv_s_: 0.1

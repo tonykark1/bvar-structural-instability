@@ -1,0 +1,5 @@
+# Positive residual floor in the SV update
+
+The expanded pilot completed four origins. At the December 2024 rolling origin, the package aborted with a coefficient-sampler error on six independent restarts. The public bayesianVARs 0.1.8 source evaluates `log(residual^2 + offset)` in the Cholesky SV step. An offset of zero permits non-finite values when structural residuals reach zero at machine precision. The error message alone does not establish that mechanism. In a targeted reproduction, both formerly failing seeds completed 4,000 warmup and 8,000 retained iterations with a positive offset of 1e-12.
+
+The final configuration uses this floor on squared standardized residuals in every SV model, including the rolling competitor. This is an approximation in the latent-volatility update, with greatest impact on extremely small residuals. The package exposes the argument but its manual discourages routine use. The source and targeted failure provide the basis for using it here. Posterior sensitivity includes a larger 1e-8 floor. The choice was made before inspecting comparative forecast scores.

@@ -1,0 +1,130 @@
+$prior_phi_cpp
+$prior
+[1] "HMP"
+
+$V_i
+[1] 0
+
+$n_groups
+[1] 0
+
+$groups
+[1] 0
+
+$a
+[1] 0
+
+$b
+[1] 0
+
+$c
+[1] 0
+
+$GL_tol
+[1] 0
+
+$a_vec
+[1] 0
+
+$a_weight
+[1] 0
+
+$norm_consts
+[1] 0
+
+$c_vec
+[1] 0
+
+$c_rel_a
+[1] FALSE
+
+$DL_hyper
+[1] FALSE
+
+$DL_plus
+[1] FALSE
+
+$GT_hyper
+[1] FALSE
+
+$GT_vs
+[1] 0
+
+$GT_priorkernel
+[1] ""
+
+$SSVS_tau0
+[1] 0
+
+$SSVS_tau1
+[1] 0
+
+$SSVS_s_a
+[1] 0
+
+$SSVS_s_b
+[1] 0
+
+$SSVS_hyper
+[1] FALSE
+
+$SSVS_p
+[1] 0
+
+$V_i_prep
+[1] 0
+
+$lambda_1
+[1] 0.01 0.01
+
+$lambda_2
+[1] 0.01 0.01
+
+attr(,"class")
+[1] "bayesianVARs_prior_phi_cpp"
+
+$general_settings
+$general_settings$M
+[1] 5
+
+$general_settings$lags
+[1] 2
+
+$general_settings$PHI0
+      [,1] [,2] [,3] [,4] [,5]
+ [1,]    0    0    0    0    0
+ [2,]    0    0    0    0    0
+ [3,]    0    0    0    0    0
+ [4,]    0    0    0    0    0
+ [5,]    0    0    0    0    0
+ [6,]    0    0    0    0    0
+ [7,]    0    0    0    0    0
+ [8,]    0    0    0    0    0
+ [9,]    0    0    0    0    0
+[10,]    0    0    0    0    0
+
+$general_settings$PHI_tol
+[1] 1e-18
+
+$general_settings$global_grouping
+[1] "global"
+
+$general_settings$i_mat
+      [,1] [,2] [,3] [,4] [,5]
+ [1,]    1   -1   -1   -1   -1
+ [2,]   -1    1   -1   -1   -1
+ [3,]   -1   -1    1   -1   -1
+ [4,]   -1   -1   -1    1   -1
+ [5,]   -1   -1   -1   -1    1
+ [6,]    2   -2   -2   -2   -2
+ [7,]   -2    2   -2   -2   -2
+ [8,]   -2   -2    2   -2   -2
+ [9,]   -2   -2   -2    2   -2
+[10,]   -2   -2   -2   -2    2
+
+$general_settings$SSVS_semiautomatic
+logical(0)
+
+
+attr(,"class")
+[1] "bayesianVARs_prior_phi"

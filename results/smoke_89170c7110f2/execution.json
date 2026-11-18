@@ -1,0 +1,10 @@
+{
+  "run_id": "smoke_89170c7110f2",
+  "expected": 5,
+  "completed": 5,
+  "failures": [],
+  "started": "2026-11-18 14:40:17.345716",
+  "finished": "2026-11-18 14:40:26.502363",
+  "elapsed_seconds": 9.1569,
+  "code_hash": "dce981cb583e7c20862fa2e471d52f9603c2594d87fd038b36f51afed9f51195"
+}
