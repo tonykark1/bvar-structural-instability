@@ -12,3 +12,6 @@ data/raw/*.zip
 data/raw/vintages/
 data/raw/2026-10.csv
 *.tmp
+results/pilot_*/
+results/smoke_*/
+setup.log
