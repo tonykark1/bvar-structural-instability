@@ -12,4 +12,4 @@
 10. Woźniak, T. (2025). Fast and Efficient Bayesian Analysis of Structural Vector Autoregressions Using the R Package bsvars. [Author manuscript](https://arxiv.org/abs/2410.15090). Software release used: bsvars 4.0.
 11. Gruber, L., and Kastner, G. (2025). [International Journal of Forecasting article on shrinkage priors for Bayesian VARs](https://doi.org/10.1016/j.ijforecast.2025.02.001). [Accompanying R package reference manual](https://cran.r-project.org/web/packages/bayesianVARs/refman/bayesianVARs.html). The main analysis uses bayesianVARs 0.1.8.
 
-Links and package signatures were checked before estimation. These are methodological references; none is cited as evidence for this project's empirical results.
+Links and package signatures were checked before estimation. These are methodological references. None is cited as evidence for this project's empirical results.

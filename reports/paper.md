@@ -14,7 +14,7 @@ Macroeconomic forecast errors may change because conditional means evolve, becau
 
 ## 2. Literature and methodological setting
 
-Stock and Watson (1996) motivate studying instability in macroeconomic relations. McCracken and Ng supply the FRED-MD data infrastructure. Bayesian shrinkage helps stabilize multivariate forecasts; Kuschnig and Vashold (2021) describe a mature hierarchical VAR implementation. Gruber and Kastner's bayesianVARs implementation combines shrinkage with genuine latent stochastic volatility. Kastner and Frühwirth-Schnatter (2014) provide the SV interweaving foundation. The independently assessed bsvars package offers alternative structural-SV implementations. These methodological results do not establish which model wins in this sample.
+Stock and Watson (1996) motivate studying instability in macroeconomic relations. McCracken and Ng supply the FRED-MD data infrastructure. Bayesian shrinkage helps stabilize multivariate forecasts. Kuschnig and Vashold (2021) describe a mature hierarchical VAR implementation. Gruber and Kastner's bayesianVARs implementation combines shrinkage with genuine latent stochastic volatility. Kastner and Frühwirth-Schnatter (2014) provide the SV interweaving foundation. The independently assessed bsvars package offers alternative structural-SV implementations. These methodological results do not establish which model wins in this sample.
 
 Zeileis et al. (2002) provide mean-equation stability tools. Gneiting and Raftery (2007) motivate proper scoring rules and calibration. Dependence-aware loss comparisons follow the concerns emphasized by Diebold and Mariano (1995), with finite-sample and nested-model qualifications. Rank-normalized R-hat and effective sample sizes follow Vehtari et al. (2021). Full verified references appear below.
 
@@ -28,17 +28,17 @@ M1 keeps covariance constant. M2 uses a constant unit-triangular contemporaneous
 
 $$\Sigma_t=U^{-\prime}\operatorname{diag}(e^{h_{1t}},\ldots,e^{h_{5t}})U^{-1},\quad h_{jt}=\mu_j+\phi_j(h_{j,t-1}-\mu_j)+\sigma_j\eta_{jt}.$$
 
-M2 coefficients are constant within each fitted history; re-estimation at new origins does not make it a TVP model. M3 fits this same SV family on the latest 180 months. M4 shortens the estimation sample only when two mean equations pass both Holm-adjusted multiplier and HC3 strucchange tests at 1%, with dates within 12 months and at least 60 post-break observations. Otherwise it reuses the identical M2 fit. This is an exploratory break-aware window rule, not a Bayesian coefficient-switching model. No discrete volatility-regime model is estimated.
+M2 coefficients are constant within each fitted history. Re-estimation at new origins does not make it a TVP model. M3 fits this same SV family on the latest 180 months. M4 shortens the estimation sample only when two mean equations pass both Holm-adjusted multiplier and HC3 strucchange tests at 1%, with dates within 12 months and at least 60 post-break observations. Otherwise it reuses the identical M2 fit. This is an exploratory break-aware window rule, not a Bayesian coefficient-switching model. No discrete volatility-regime model is estimated.
 
-M0 fits independent Bayesian AR(1) regressions under the standard reference prior p(beta,sigma-squared) proportional to 1/sigma-squared. Draws include regression and innovation uncertainty. M1-M4 use the same HMP coefficient prior, Gamma(2,2) own-lag and Gamma(2,20) cross-lag scale hyperpriors, a zero prior coefficient mean, intercept SD 10, and the same unit-triangular covariance ordering. M1 variance priors are IG(2,1); SV priors use the package's documented settings. Different covariance priors and variable-order dependence limit attribution. All scaling uses the origin's expanding training history. Posterior draws are not filtered for VAR stability.
+M0 fits independent Bayesian AR(1) regressions under the standard reference prior p(beta,sigma-squared) proportional to 1/sigma-squared. Draws include regression and innovation uncertainty. M1-M4 use the same HMP coefficient prior, Gamma(2,2) own-lag and Gamma(2,20) cross-lag scale hyperpriors, a zero prior coefficient mean, intercept SD 10, and the same unit-triangular covariance ordering. M1 variance priors are IG(2,1). SV priors use the package's documented settings. Different covariance priors and variable-order dependence limit attribution. All scaling uses the origin's expanding training history. Posterior draws are not filtered for VAR stability.
 
 ## 4. Data and information sets
 
-Industrial production and CPI enter as 100 times their within-vintage log difference. UNRATE, FEDFUNDS and GS10 enter as monthly percentage-point changes to avoid imposing stationary levels across persistent monetary and labor-market regimes. CPI inflation is not second-differenced. The first transformed observation is January 1990 because December 1989 is available for differencing. The original series and source snapshots are preserved; no COVID observations are winsorized in estimation.
+Industrial production and CPI enter as 100 times their within-vintage log difference. UNRATE, FEDFUNDS and GS10 enter as monthly percentage-point changes to avoid imposing stationary levels across persistent monetary and labor-market regimes. CPI inflation is not second-differenced. The first transformed observation is January 1990 because December 1989 is available for differencing. The original series and source snapshots are preserved. No COVID observations are winsorized in estimation.
 
 Each forecast uses only the chosen historical FRED-MD vintage, ending at its latest contiguous complete month. Ragged-edge information is discarded. Historical transformations are recomputed within that vintage. This is a monthly-vintage pseudo-real-time design: exact publication timestamps and within-month agency release histories are not reconstructed. The forecast horizon is relative to the latest complete observation, not a claimed precise release date. Later-revised historical data are used only as evaluation targets.
 
-The primary target is the frozen October 2026 vintage, which is not final economic truth. The secondary target is the first subsequent FRED-MD vintage in which the transformed target vector is completely observed; this is not necessarily the first agency release. Missing CPI and unemployment observations in October-November 2025 cause some twelve-month targets to be unavailable. Those targets are omitted consistently for all models, recorded below, and not imputed.
+The primary target is the frozen October 2026 vintage, which is not final economic truth. The secondary target is the first subsequent FRED-MD vintage in which the transformed target vector is completely observed. This is not necessarily the first agency release. Missing CPI and unemployment observations in October-November 2025 cause some twelve-month targets to be unavailable. Those targets are omitted consistently for all models, recorded below, and not imputed.
 
 
 
@@ -53,9 +53,9 @@ The primary target is the frozen October 2026 vintage, which is not final econom
 
 ## 5. Experimental design and estimands
 
-The primary estimand is the average paired difference in one-month standardized marginal CRPS across origins and five variables. Scaling for score aggregation is fixed using the first training vintage; it cannot change ex post with COVID variability. Lower CRPS and energy scores are better. RMSE uses predictive means; MAE uses predictive medians. The energy score uses identical variable order and the same fixed scaling; its pair-distance term uses randomized disjoint predictive pairs. Forecast log scores are omitted rather than estimated by an arbitrary Gaussian or kernel approximation.
+The primary estimand is the average paired difference in one-month standardized marginal CRPS across origins and five variables. Scaling for score aggregation is fixed using the first training vintage. It cannot change ex post with COVID variability. Lower CRPS and energy scores are better. RMSE uses predictive means. MAE uses predictive medians. The energy score uses identical variable order and the same fixed scaling. Its pair-distance term uses randomized disjoint predictive pairs. Forecast log scores are omitted rather than estimated by an arbitrary Gaussian or kernel approximation.
 
-H1 compares M2 with M1. H2 compares M3 and M4 with M2. H3 asks whether the incremental advantage is greater for March 2020-December 2021 target months. H4 asks whether adaptation worsens losses/calibration outside that window. The other dates are a comparison group, not independently proven stable regimes. The design was fixed before looking at score comparisons; software, numerical-prior and draw-budget amendments are documented separately and were motivated by runtime or failed diagnostics.
+H1 compares M2 with M1. H2 compares M3 and M4 with M2. H3 asks whether the incremental advantage is greater for March 2020-December 2021 target months. H4 asks whether adaptation worsens losses/calibration outside that window. The other dates are a comparison group, not independently proven stable regimes. The design was fixed before looking at score comparisons. Software, numerical-prior and draw-budget amendments are documented separately and were motivated by runtime or failed diagnostics.
 
 ## 6. Empirical results
 
@@ -67,7 +67,7 @@ H1 compares M2 with M1. H2 compares M3 and M4 with M2. H3 asks whether the incre
 |H2_rolling |M3    |M2        | 120|     0.0099|         1.3715| -0.0076|  0.0289|  0.287|  0.574|
 |H2_break   |M4    |M2        | 120|     0.0000|         0.0000|  0.0000|  0.0000|  1.000|  1.000|
 
-Differences are model minus benchmark; negative favors the model. Percent changes divide the paired mean difference by benchmark mean loss. The complete variable/horizon tables are supplied as CSV. A 95% interval containing zero indicates unresolved average loss direction, not equivalence. M4 can coincide exactly with M2 because the fallback reuses its actual draws.
+Differences are model minus benchmark. Negative favors the model. Percent changes divide the paired mean difference by benchmark mean loss. The complete variable/horizon tables are supplied as CSV. A 95% interval containing zero indicates unresolved average loss direction, not equivalence. M4 can coincide exactly with M2 because the fallback reuses its actual draws.
 
 ![Rolling CRPS](../results/figures/06-rolling-crps.png)
 
@@ -85,7 +85,7 @@ Primary uncertainty uses a circular moving-block bootstrap with 12-month blocks 
 |M3    |M2        |                -0.0190|                0.0163|            22|           98|  -0.0353| -0.1063|  0.0627|           -0.0010|             0.0349|            1927|
 |M4    |M2        |                 0.0000|                0.0000|            22|           98|   0.0000|  0.0000|  0.0000|            0.0000|             0.0000|            1927|
 
-Period contrasts subtract the comparison-period loss difference from the instability-period difference. Their bootstrap resamples the complete time axis and period labels together. The event window is short and selected for an economic episode, not an estimated structural regime; period analyses are exploratory. Coverage and predictive-rank plots are descriptive, without invalid iid PIT p-values.
+Period contrasts subtract the comparison-period loss difference from the instability-period difference. Their bootstrap resamples the complete time axis and period labels together. The event window is short and selected for an economic episode, not an estimated structural regime. Period analyses are exploratory. Coverage and predictive-rank plots are descriptive, without invalid iid PIT p-values.
 
 The supplemental calibration table gives coverage and interval scores by period and variable. H4's classification uses CRPS. The coverage evidence remains descriptive.
 
@@ -122,9 +122,9 @@ The following model and origin combinations missed a convergence threshold.
 |2024-01 |M3    |          180| 20503514|     1.52|         7.32|        38.48|
 |2024-10 |M3    |          180| 20503523|     1.05|       187.32|       302.55|
 
-The full execution completed 120 of 120 planned origins in 19.67 minutes of wall time. Each primary VAR fit uses 4 independent chains, 4000 warmup and 8000 retained draws per chain. Forecast scoring uses 8000 predictive draws. A fit passes only if every monitored parameter has R-hat <= 1.05 and bulk and tail ESS >= 200. Failed fits remain flagged on the common evaluation sample; they are not silently deleted.
+The full execution completed 120 of 120 planned origins in 19.67 minutes of wall time. Each primary VAR fit uses 4 independent chains, 4000 warmup and 8000 retained draws per chain. Forecast scoring uses 8000 predictive draws. A fit passes only if every monitored parameter has R-hat <= 1.05 and bulk and tail ESS >= 200. Failed fits remain flagged on the common evaluation sample. They are not silently deleted.
 
-Tests cover units and date alignment, missing-data handling, exact CRPS/interval examples, synthetic coefficient and volatility changes, and unchanged past forecasts after later vintages are modified. Every posterior terminal covariance is checked positive definite and all forecast draws finite. Parameter summaries include Monte Carlo SEs. Full parameter chains are saved at selected origins; all origin-level predictive draws and diagnostic summaries are checkpointed atomically.
+Tests cover units and date alignment, missing-data handling, exact CRPS/interval examples, synthetic coefficient and volatility changes, and unchanged past forecasts after later vintages are modified. Every posterior terminal covariance is checked positive definite and all forecast draws finite. Parameter summaries include Monte Carlo SEs. Full parameter chains are saved at selected origins. All origin-level predictive draws and diagnostic summaries are checkpointed atomically.
 
 ![Convergence](../results/figures/12-convergence.png)
 
@@ -197,7 +197,7 @@ Run IDs bind configuration, forecasting source hashes and the frozen selected-se
 10. Woźniak, T. (2025). Fast and Efficient Bayesian Analysis of Structural Vector Autoregressions Using the R Package bsvars. [Author manuscript](https://arxiv.org/abs/2410.15090). Software release used: bsvars 4.0.
 11. Gruber, L., and Kastner, G. (2025). [International Journal of Forecasting article on shrinkage priors for Bayesian VARs](https://doi.org/10.1016/j.ijforecast.2025.02.001). [Accompanying R package reference manual](https://cran.r-project.org/web/packages/bayesianVARs/refman/bayesianVARs.html). The main analysis uses bayesianVARs 0.1.8.
 
-Links and package signatures were checked before estimation. These are methodological references; none is cited as evidence for this project's empirical results.
+Links and package signatures were checked before estimation. These are methodological references. None is cited as evidence for this project's empirical results.
 
 ## Additional figures
 
